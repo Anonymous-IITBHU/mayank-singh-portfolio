@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Mayank Singh — Java Backend Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,600;6..72,700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f4f6f4;
+    --surface:#ffffff;
+    --surface-2:#eef2ee;
+    --ink:#121714;
+    --muted:#5a6660;
+    --line:#dde3dd;
+    --accent:#0e6b5e;
+    --accent-ink:#ffffff;
+    --accent-soft:#dff0eb;
+    --amber:#92400e;
+    --amber-soft:#fef3c7;
+    --radius:18px;
+    --radius-sm:12px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d1210;
+      --surface:#151c19;
+      --surface-2:#1a2420;
+      --ink:#e9efeb;
+      --muted:#9aaba2;
+      --line:#26332d;
+      --accent:#2ec4a6;
+      --accent-ink:#06201a;
+      --accent-soft:#14362f;
+      --amber:#fbbf24;
+      --amber-soft:#2a2110;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  button,[role="button"]{min-height:44px}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  /* Top bar */
+  .topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb, var(--bg) 88%, transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .topbar-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0}
+  .monogram{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:700;letter-spacing:-.02em}
+  .monogram-badge{width:40px;height:40px;border-radius:10px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-family:"IBM Plex Mono",monospace;font-size:14px;font-weight:600}
+  .nav{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+  .nav a{text-decoration:none;font-size:14px;font-weight:500;color:var(--muted);padding:10px 12px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center}
+  .nav a:hover{color:var(--ink);background:var(--surface-2)}
+  @media(max-width:640px){.nav{display:none}.monogram span:last-child{font-size:15px}}
+
+  /* Hero */
+  .hero{padding:56px 0 28px}
+  .hero-grid{display:grid;grid-template-columns:1.55fr .85fr;gap:28px;align-items:start}
+  @media(max-width:860px){.hero-grid{grid-template-columns:1fr}}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:"IBM Plex Mono",monospace;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:18px}
+  .eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);display:inline-block}
+  h1{font-family:"Newsreader",Georgia,serif;font-size:clamp(48px,7vw,76px);line-height:.95;letter-spacing:-.03em;margin:0 0 14px;font-weight:700}
+  h1 em{font-style:italic;font-weight:600;color:var(--accent)}
+  .role{font-size:clamp(19px,2.4vw,24px);font-weight:600;line-height:1.3;margin:0 0 16px}
+  .summary{font-size:17px;color:var(--muted);max-width:62ch;margin:0}
+  .summary strong{color:var(--ink);font-weight:600}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  .btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:12px 18px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;border:1px solid transparent;cursor:pointer;font-family:inherit}
+  .btn-primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .btn-primary:hover{opacity:.92}
+  .btn-ghost{background:var(--surface);color:var(--ink);border-color:var(--line)}
+  .btn-ghost:hover{border-color:var(--muted)}
+  .btn small{font-family:"IBM Plex Mono",monospace;font-weight:500;opacity:.75}
+
+  .contact-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .contact-card h2{font-size:13px;letter-spacing:.09em;text-transform:uppercase;font-family:"IBM Plex Mono",monospace;color:var(--muted);margin:0 0 16px;font-weight:600}
+  .contact-list{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+  .contact-list > li > a,.contact-list > li > span{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);text-decoration:none;font-size:15px;min-height:44px;align-items:center}
+  .contact-list li:last-child a,.contact-list li:last-child span{border-bottom:0}
+  .contact-list .label{color:var(--muted);font-size:13px;font-family:"IBM Plex Mono",monospace}
+  .contact-list .value{font-weight:600;text-align:right;word-break:break-all}
+  .contact-list a:hover .value{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+  .copy-row{margin-top:16px;display:flex;gap:8px}
+  .copy-btn{flex:1;background:var(--accent-soft);color:var(--accent);border:1px solid transparent;border-radius:999px;padding:10px 14px;font-weight:600;font-size:14px;cursor:pointer;font-family:inherit}
+  .copy-btn:active{transform:scale(.98)}
+  .copy-status{font-size:13px;color:var(--muted);text-align:center;min-height:20px;margin-top:8px}
+
+  /* Stats */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:28px 0 8px}
+  @media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}}
+  .stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+  .stat b{display:block;font-family:"Newsreader",serif;font-size:34px;line-height:1;letter-spacing:-.02em}
+  .stat span{display:block;margin-top:8px;font-size:13.5px;line-height:1.45;color:var(--muted)}
+  .stat.highlight{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .stat.highlight span{color:color-mix(in srgb, var(--bg) 72%, transparent)}
+
+  /* Sections */
+  section{padding:42px 0 8px}
+  .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-top:2px solid var(--ink);padding-top:18px;margin-bottom:22px}
+  .section-head h2{font-family:"Newsreader",serif;font-size:32px;line-height:1;margin:0;letter-spacing:-.02em}
+  .section-head p{margin:0;color:var(--muted);font-size:14px;font-family:"IBM Plex Mono",monospace}
+
+  /* Experience */
+  .job{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;margin-bottom:16px}
+  .job-head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:6px}
+  .job-head h3{margin:0;font-size:20px;line-height:1.25;letter-spacing:-.01em}
+  .job-head h3 span{color:var(--accent)}
+  .date{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--muted);white-space:nowrap;padding-top:4px}
+  .job-loc{color:var(--muted);font-size:14px;margin:0 0 16px}
+  .job ul{margin:0;padding-left:20px;display:grid;gap:10px}
+  .job li{font-size:15.5px;color:#2b332f;color:var(--ink)}
+  .job li::marker{color:var(--accent)}
+  .job li strong{font-weight:600}
+  .job li p{margin:0;color:var(--muted)}
+  .job li p strong{color:var(--ink)}
+  .tech{margin-top:18px;padding-top:16px;border-top:1px dashed var(--line);font-size:13.5px;color:var(--muted)}
+  .tech b{color:var(--ink);font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;display:block;margin-bottom:6px}
+
+  /* Project */
+  .project{display:grid;grid-template-columns:1.2fr .8fr;gap:0;background:var(--ink);color:var(--bg);border-radius:22px;overflow:hidden}
+  @media(max-width:820px){.project{grid-template-columns:1fr}}
+  .project-main{padding:28px}
+  .project-main .kicker{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.09em;text-transform:uppercase;opacity:.7}
+  .project-main h3{font-family:"Newsreader",serif;font-size:30px;line-height:1.1;margin:10px 0 6px;letter-spacing:-.02em}
+  .project-main .when{font-family:"IBM Plex Mono",monospace;font-size:13px;opacity:.75;margin-bottom:16px}
+  .project-main ul{margin:0;padding-left:18px;display:grid;gap:9px;font-size:15px;line-height:1.6}
+  .project-main li{color:color-mix(in srgb, var(--bg) 88%, transparent)}
+  .project-main li::marker{color:var(--accent)}
+  .project-side{padding:28px;background:rgba(255,255,255,.06);border-left:1px solid rgba(255,255,255,.12);display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+  @media(max-width:820px){.project-side{border-left:0;border-top:1px solid rgba(255,255,255,.12)}}
+  .project-side h4{margin:0 0 10px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-family:"IBM Plex Mono",monospace;opacity:.7}
+  .tags{display:flex;flex-wrap:wrap;gap:8px}
+  .tag{font-size:13px;font-weight:500;padding:7px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.22);line-height:1}
+  .project-link{display:inline-flex;align-items:center;gap:8px;color:var(--bg);font-weight:600;text-decoration:none;border-bottom:2px solid var(--accent);padding-bottom:4px;align-self:flex-start;min-height:44px}
+  .in-light .tag{border-color:var(--line)}
+
+  /* Skills */
+  .skills-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  @media(max-width:700px){.skills-grid{grid-template-columns:1fr}}
+  .skill-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .skill-card h3{margin:0 0 12px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-family:"IBM Plex Mono",monospace;color:var(--accent)}
+  .skill-card .tags .tag{border-color:var(--line);color:var(--ink);background:var(--surface-2)}
+  .skill-card p{margin:0;color:var(--muted);font-size:15px;line-height:1.65}
+
+  /* Achievements */
+  .ach-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  @media(max-width:900px){.ach-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:560px){.ach-grid{grid-template-columns:1fr}}
+  .ach{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .ach .platform{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .ach b{display:block;font-size:22px;line-height:1.15;letter-spacing:-.02em;margin:8px 0 6px}
+  .ach p{margin:0;font-size:14.5px;color:var(--muted);line-height:1.55}
+  .ach code{font-family:"IBM Plex Mono",monospace;font-size:13px;background:var(--surface-2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+  .ach.featured{background:var(--amber-soft);border-color:color-mix(in srgb, var(--amber) 25%, var(--line))}
+  .ach.featured .platform{color:var(--amber)}
+
+  /* Education + leadership */
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:760px){.two-col{grid-template-columns:1fr}}
+  .info-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  .info-card h3{margin:0 0 6px;font-size:19px;line-height:1.3}
+  .info-card .meta{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--muted);margin-bottom:12px}
+  .info-card p{margin:0;color:var(--muted);font-size:15px}
+  .info-card p strong{color:var(--ink)}
+  .cgpa{display:inline-flex;margin-top:14px;background:var(--accent-soft);color:var(--accent);font-weight:700;padding:8px 12px;border-radius:999px;font-size:14px}
+
+  /* Footer CTA */
+  .cta{margin:44px 0 0;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:32px;text-align:left;display:flex;justify-content:space-between;gap:24px;align-items:center;flex-wrap:wrap}
+  .cta h2{font-family:"Newsreader",serif;font-size:30px;margin:0 0 8px;letter-spacing:-.02em;line-height:1.1}
+  .cta p{margin:0;color:var(--muted);max-width:52ch}
+  footer{padding:28px 0 36px;color:var(--muted);font-size:13.5px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  footer a{color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="monogram" href="#top"><span class="monogram-badge">MS</span><span>Mayank Singh</span></a>
+    <nav class="nav" aria-label="Portfolio sections">
+      <a href="#experience">Experience</a>
+      <a href="#project">Project</a>
+      <a href="#skills">Skills</a>
+      <a href="#achievements">Achievements</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top" class="wrap">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">Bangalore, India · Open to opportunities</div>
+        <h1>Mayank<br><em>Singh</em></h1>
+        <p class="role">Java Backend Engineer — distributed, event-driven systems on AWS</p>
+        <p class="summary">Java Backend Engineer with <strong>2+ years of production experience</strong> building distributed, event-driven systems on AWS. At Nielsen, delivered Java services processing <strong>millions of records per cycle across 31+ global markets</strong>, including an LSH-based audio fingerprint search (25× throughput gain) and Spot-to-On-Demand EC2 failover for cost-efficient media processing. Skilled in Spring Boot, REST microservices, AWS (S3, SQS, EC2), SQL Server, and GitLab CI/CD.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="mailto:mayank.singh.iit.bhu@gmail.com">Email me <small>↗</small></a>
+          <a class="btn btn-ghost" href="https://www.linkedin.com/in/mayank-pratap-singh-8280051bb/" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn btn-ghost" href="https://github.com/Anonymous-IITBHU" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn btn-ghost" href="https://3d-portfolio-beryl-gamma.vercel.app" target="_blank" rel="noopener">3D Portfolio</a>
+        </div>
+      </div>
+
+      <aside class="contact-card" id="contact" aria-label="Contact details">
+        <h2>Contact</h2>
+        <ul class="contact-list">
+          <li><a href="mailto:mayank.singh.iit.bhu@gmail.com"><span class="label">Email</span><span class="value">mayank.singh.iit.bhu@gmail.com</span></a></li>
+          <li><a href="tel:+917900929982"><span class="label">Phone</span><span class="value">+91 7900929982</span></a></li>
+          <li><span><span class="label">Location</span><span class="value">Bangalore, India</span></span></li>
+          <li><a href="https://www.linkedin.com/in/mayank-pratap-singh-8280051bb/" target="_blank" rel="noopener"><span class="label">LinkedIn</span><span class="value">mayank-pratap-singh-8280051bb</span></a></li>
+          <li><a href="https://github.com/Anonymous-IITBHU" target="_blank" rel="noopener"><span class="label">GitHub</span><span class="value">Anonymous-IITBHU</span></a></li>
+        </ul>
+        <div class="copy-row">
+          <button class="copy-btn" type="button" id="copyEmail">Copy email address</button>
+        </div>
+        <div class="copy-status" id="copyStatus" aria-live="polite"></div>
+      </aside>
+    </div>
+
+    <div class="stats" aria-label="Highlights">
+      <div class="stat highlight"><b>31+</b><span>global markets served by Nielsen audience measurement platforms</span></div>
+      <div class="stat"><b>25×</b><span>throughput improvement from LSH-based audio fingerprint search</span></div>
+      <div class="stat"><b>~250×</b><span>fewer comparisons — ~50,000 brute-force candidates cut to ~200</span></div>
+      <div class="stat"><b>Top 1%</b><span>on LeetCode worldwide — Guardian, rating 2153</span></div>
+    </div>
+  </div>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="section-head"><h2>Experience</h2><p>Jul 2024 — Present</p></div>
+
+    <article class="job">
+      <div class="job-head">
+        <h3>Nielsen <span>· Software Engineer</span></h3>
+        <span class="date">Jul 2024 – Present</span>
+      </div>
+      <p class="job-loc">Bangalore, India</p>
+      <ul>
+        <li><p><strong>End-to-end ownership:</strong> Owned the full delivery lifecycle of Java-based household audience data crediting systems, processing millions of records per cycle for the France market, integrated across 31+ country audience measurement platforms.</p></li>
+        <li><p><strong>Audio fingerprint search optimisation:</strong> Designed an LSH-based indexing layer for a Hamming-distance audio fingerprinting engine, cutting brute-force comparisons from ~50,000 to ~200 targeted candidates (~250× fewer comparisons) for a 25× throughput improvement, while maintaining &gt;99.9% match accuracy across a distributed GPU/CPU scanning farm.</p></li>
+        <li><p><strong>Compute cost optimisation:</strong> Implemented dynamic EC2 instance management with On-Demand base capacity and automatic Spot-to-On-Demand failover, ensuring uninterrupted media processing while reducing cloud compute costs.</p></li>
+        <li><p><strong>Event-driven architecture:</strong> Designed AWS SQS-based async job coordination across dependent Java services, decoupling pipeline stages and eliminating synchronous blocking to boost throughput by 30% across multi-stage batch workflows.</p></li>
+        <li><p><strong>Distributed batch pipelines:</strong> Engineered multi-stage Java batch pipelines processing large vendor datasets through validation, transformation, and reconciliation, achieving high production reliability across all markets.</p></li>
+        <li><p><strong>Incident resolution &amp; observability:</strong> Led root-cause analysis for recurring failures in a Java-to-C++ workflow and deployed targeted fixes that improved stability across 31+ markets; added structured JSON logging and schema-validation guardrails in GitLab CI/CD to catch malformed vendor inputs early and reduce silent production failures.</p></li>
+        <li><p><strong>Microservices &amp; cross-functional delivery:</strong> Built and maintained Java REST microservices integrated with a downstream C++ crediting engine; coordinated SLA-aligned releases with product, QA, and operations teams across 5+ time zones, partnering with Mediametrie (France) across 3 continents.</p></li>
+      </ul>
+      <div class="tech"><b>Technologies</b> Java, C++, Spring Boot, REST APIs, AWS (S3, SQS, EC2), SQL Server, GitLab CI/CD</div>
+    </article>
+
+    <article class="job">
+      <div class="job-head">
+        <h3>Incipient Technologies <span>· Software Engineer Intern</span></h3>
+        <span class="date">May 2023 – Jul 2023</span>
+      </div>
+      <ul>
+        <li><p>Implemented a mass newsletter mailing and subscription system by customizing TinyMCE for reusable email templates.</p></li>
+        <li><p>Developed a quiz question recommendation system using cosine similarity scoring with NumPy and Python.</p></li>
+        <li><p>Built a user stats and results dashboard, integrated an OAuth social networking API, and migrated Django requests to Ajax for improved responsiveness.</p></li>
+      </ul>
+      <div class="tech"><b>Technologies</b> Django, Ajax, TinyMCE, OAuth, NumPy, Python</div>
+    </article>
+  </section>
+
+  <!-- PROJECT -->
+  <section id="project">
+    <div class="section-head"><h2>Project</h2><p>Aug – Sep 2024</p></div>
+    <article class="project">
+      <div class="project-main">
+        <div class="kicker">Full-stack · RAG application</div>
+        <h3>PDF Chatbot — AI-Powered Document Q&amp;A</h3>
+        <div class="when">Aug 2024 – Sep 2024</div>
+        <ul>
+          <li>Developed a full-stack RAG (Retrieval-Augmented Generation) application that lets users upload PDFs and query document content through natural language Q&amp;A.</li>
+          <li>Created a RESTful backend with Node.js and Express.js for file processing, embedding orchestration, and LLM inference; built a React frontend with Firebase Authentication (Google OAuth) and a real-time chat UI.</li>
+          <li>Engineered the AI pipeline: PDF text extraction, chunking, vector embedding generation, and semantic similarity search using Pinecone for context-aware responses.</li>
+          <li>Containerized the application with Docker and Docker Compose and authored Kubernetes deployment manifests with LoadBalancer services.</li>
+        </ul>
+      </div>
+      <div class="project-side">
+        <div>
+          <h4>Stack</h4>
+          <div class="tags">
+            <span class="tag">React.js</span><span class="tag">Node.js</span><span class="tag">Express.js</span><span class="tag">Pinecone</span><span class="tag">Firestore</span><span class="tag">Docker</span><span class="tag">Kubernetes</span><span class="tag">REST APIs</span>
+          </div>
+        </div>
+        <a class="project-link" href="https://github.com/Anonymous-IITBHU" target="_blank" rel="noopener">View on GitHub →</a>
+      </div>
+    </article>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="section-head"><h2>Technical skills</h2><p>Languages · Backend · Cloud</p></div>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <h3>Languages</h3>
+        <div class="tags"><span class="tag">Java</span><span class="tag">C++</span><span class="tag">Python</span><span class="tag">JavaScript</span><span class="tag">SQL</span></div>
+      </div>
+      <div class="skill-card">
+        <h3>Backend &amp; Frameworks</h3>
+        <div class="tags"><span class="tag">Spring Boot</span><span class="tag">REST APIs</span><span class="tag">Microservices</span><span class="tag">Event-Driven Architecture</span><span class="tag">Batch Processing</span><span class="tag">Node.js</span><span class="tag">React.js</span></div>
+      </div>
+      <div class="skill-card">
+        <h3>Cloud &amp; DevOps</h3>
+        <div class="tags"><span class="tag">AWS (S3, SQS, EC2)</span><span class="tag">Docker</span><span class="tag">Kubernetes</span><span class="tag">GitLab CI/CD</span><span class="tag">Git</span><span class="tag">GitHub</span></div>
+      </div>
+      <div class="skill-card">
+        <h3>Databases</h3>
+        <div class="tags"><span class="tag">SQL Server</span><span class="tag">MySQL</span><span class="tag">PostgreSQL</span><span class="tag">MongoDB</span></div>
+      </div>
+      <div class="skill-card" style="grid-column:1/-1">
+        <h3>Core concepts</h3>
+        <p>Distributed Systems · System Design · Performance Engineering · Observability · Concurrency · Operating Systems · Computer Networks · DBMS · OOP · Data Structures &amp; Algorithms</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACHIEVEMENTS -->
+  <section id="achievements">
+    <div class="section-head"><h2>Awards &amp; achievements</h2><p>Competitive programming + more</p></div>
+    <div class="ach-grid">
+      <div class="ach featured">
+        <div class="platform">Codeforces · Expert</div>
+        <b>Max rating 1874</b>
+        <p>Handle <code>mayank_singh_</code> — global rank 444 in Round 1855 and 298 in Round 1821.</p>
+      </div>
+      <div class="ach featured">
+        <div class="platform">LeetCode · Guardian</div>
+        <b>Rating 2153 · Top 1%</b>
+        <p>Top 1% of users worldwide. Handle <code>linear080802</code>.</p>
+      </div>
+      <div class="ach">
+        <div class="platform">JEE · 2020</div>
+        <b>AIR 4895 — Advanced</b>
+        <p>Top 1 percentile in JEE Main 2020 among 1 million+ candidates.</p>
+      </div>
+      <div class="ach">
+        <div class="platform">HackWithInfy</div>
+        <b>National Finalist</b>
+        <p>Top 100 of 200,000+ participants.</p>
+      </div>
+      <div class="ach" style="grid-column:span 2">
+        <div class="platform">Leadership · IIT BHU</div>
+        <b>Joint General Secretary, Games and Sports Council</b>
+        <p>Oversaw sports operations for 7000+ students (10M+ INR budget, 18+ sports); organized Inter-IIT Sports Meet and Spardha.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="section-head"><h2>Education</h2><p>2020 — 2024</p></div>
+    <div class="two-col">
+      <div class="info-card">
+        <h3>Indian Institute of Technology (BHU), Varanasi — B.Tech</h3>
+        <div class="meta">Jul 2020 – Jun 2024</div>
+        <p>B.Tech from IIT (BHU), Varanasi.</p>
+        <span class="cgpa">CGPA: 8 / 10</span>
+      </div>
+      <div class="info-card">
+        <h3>What I do best</h3>
+        <div class="meta">Backend · Distributed systems · AWS</div>
+        <p>Building <strong>Java services and batch pipelines</strong> that stay reliable at scale — event-driven coordination with SQS, cost-aware EC2 management, and observability that catches bad inputs before they become silent failures.</p>
+      </div>
+    </div>
+
+    <div class="cta">
+      <div>
+        <h2>Let’s talk about backend roles.</h2>
+        <p>Based in Bangalore. Reach me by email or LinkedIn — I’ll reply with my resume and availability.</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn-primary" href="mailto:mayank.singh.iit.bhu@gmail.com">mayank.singh.iit.bhu@gmail.com</a>
+        <a class="btn btn-ghost" href="tel:+917900929982">+91 7900929982</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Mayank Singh · Bangalore, India</span>
+    <span><a href="https://www.linkedin.com/in/mayank-pratap-singh-8280051bb/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/Anonymous-IITBHU" target="_blank" rel="noopener">GitHub</a> · <a href="https://3d-portfolio-beryl-gamma.vercel.app" target="_blank" rel="noopener">3D Portfolio</a></span>
+  </footer>
+</main>
+
+<script>
+  (function(){
+    var btn = document.getElementById('copyEmail');
+    var status = document.getElementById('copyStatus');
+    var email = 'mayank.singh.iit.bhu@gmail.com';
+    if(!btn) return;
+    btn.addEventListener('click', function(){
+      function done(msg){ status.textContent = msg; setTimeout(function(){ status.textContent=''; }, 2600); }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(email).then(function(){ done('Copied to clipboard'); }).catch(function(){ fallback(); });
+      } else { fallback(); }
+      function fallback(){
+        var ta=document.createElement('textarea'); ta.value=email; ta.style.position='fixed'; ta.style.opacity='0';
+        document.body.appendChild(ta); ta.select();
+        try{ document.execCommand('copy'); done('Copied to clipboard'); }catch(e){ done(email); }
+        document.body.removeChild(ta);
+      }
+    });
+  })();
+</script>
+</body>
+</html>
